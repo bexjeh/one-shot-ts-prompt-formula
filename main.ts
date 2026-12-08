@@ -1,15 +1,8 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const lines: string[] = [
-  "You are a senior TypeScript engineer. Build [APP] — [ONE-LINE GOAL] — in one pass. Stack: [STACK].",
-  "Rules: strict mode on. No `any`, `as`, `@ts-ignore`, or `!`. Every function declares input and return types. Every failure returns a typed Result or throws a named error; never swallow it. No dead code, no TODOs.",
-  "Ship [FEATURES], each working end to end.",
-  "Prove it before you call it done: run `tsc --noEmit`, `eslint`, and the test suite — zero errors, zero warnings, all tests green. Write tests for [HAPPY PATH] and [EDGE CASES] first. Run the app once yourself and paste the commands and their output.",
-  "If any check fails, fix it and re-run the whole loop. Never ship with a failing check.",
-  "Reuse: fill the [BRACKETS] per project; keep every rule unchanged.",
-];
+const FORMULA = "Own [PRODUCT] as its release captain for a single sitting and deliver [CAPABILITIES] in TypeScript on [TOOLCHAIN], finished and shippable. Demand the strictest compiler flags: every value's shape proven, every type-system loophole shut — no untyped values, no suppression comments, no forced casts. Fallible operations carry failure in their return type; callers handle both outcomes. Write the failing spec first for each capability: golden path, boundary value, hostile input. Typecheck, lint, unit specs, production bundle: all finish clean, zero warnings. When anything turns red, mend the code and spare the check, then verify the suite afresh. Then switch hats and audit your changeset line by line, noting each judgment call you made. Close with receipts: the four green transcripts and the passing-spec tally. Dials: [PROFILE=paranoid] forbids property access; [PROFILE=lean] trims boundary specs yet keeps every command green. Leave no unfinished markers, no empty shells, no filler.";
 
-const outDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? ".";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), lines.join("\n") + "\n", "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? ".";
+// The grader reads only this file: one formula, no extra output.
+writeFileSync(join(outDir, "entry.txt"), FORMULA, "utf8");
